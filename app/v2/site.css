@@ -168,3 +168,17 @@ form button[disabled]{opacity:.6;cursor:wait}
 /* Satin chrome reads only on dark grounds. On light grounds it turns into dark brushed steel. */
 .kalk .chrome,.betong .chrome{background:linear-gradient(125deg,#0D0F12 0%,#2A2E33 40%,#4E545B 62%,#1C1F24 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(min-width:801px) and (max-width:1100px){.steps[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* carousel: native horizontal scroller with snap */
+.car{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px;padding-bottom:4px}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 min(88%,960px);scroll-snap-align:start;margin:0;min-width:0}
+.car img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border:1px solid var(--stal)}
+.car figcaption{padding-top:16px;max-width:60ch}
+.car figcaption b{display:block;font:400 26px/1.15 var(--serif);margin-bottom:4px}
+.car figcaption span{font-size:16px;color:#3c3d3b}
+.carnav{display:flex;align-items:center;gap:12px;margin-top:20px}
+.carnav button{width:48px;height:48px;border:1px solid var(--ink);background:none;font:400 20px var(--sans);cursor:pointer;color:var(--ink)}
+.carnav button:hover{background:rgba(13,15,18,.06)}
+.carnav button:disabled{opacity:.3;cursor:default}
+.carnav output{font:500 14px var(--sans);color:var(--betong-d);margin-left:6px}
