@@ -2,6 +2,7 @@
 import html, os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','app')
 SITE='https://skylandai.se'
+ALT={'sv': {'prod-nora': 'Exempel: Nora svarar en tysk gäst på WhatsApp klockan 22:47 och lämnar över en varm lead', 'prod-hasse': 'Exempel: Hasse frågar ägaren om en utebliven leverans och en beställning', 'prod-el': 'Exempel: en Google-annons och en Instagram-annons på tyska för en upplevelse i Lappland'}, 'en': {'prod-nora': 'Example: Nora answers a German guest on WhatsApp at 22:47 and hands over a warm lead', 'prod-hasse': 'Example: Hasse asks the owner about a missed delivery and an order', 'prod-el': 'Example: a Google ad and an Instagram ad in German for an experience in Lapland'}}
 CAL='https://cal.com/joakim-landqvist-yrcioq/15min'
 E=html.escape
 
@@ -121,9 +122,9 @@ H={
  b1=('Testa Nora själv','#kontakt'),b2=('Boka ett samtal','#kontakt'),
  stats=[('750 000 kr','i bokningar på fyra månader'),('1 300+','förfrågningar besvarade'),('6+ språk','dygnet runt')],src='Nora hos Cold Experience, Lappland',
  ph='Allt hänger på dig.',pl=['Kunder hör av sig när du inte kan svara, och väljer någon annan.','Uppföljningen blir aldrig gjord, för det finns alltid något mer akut.','Kvällarna går åt till administration i stället för till kunderna eller familjen.'],
- bh='Det vi bygger',cards=[('nora','obj-nora','Nora','','Svarar varje förfrågan direkt, på kundens språk. Lämnar över dem som vill boka.','Läs om Nora'),
-   ('hasse','obj-hasse','Hasse','Pilot','En AI som håller koll på verksamheten åt dig: leverantörer, beställningar, fakturor och personal. Säger till när något behöver dig.','Läs om Hasse'),
-   ('el','obj-el','Experience Launch','','Google- och Meta-annonser för upplevelseföretag som säljer utomlands. Fast pris från EUR 850, klart på fyra veckor.','Läs om Experience Launch')],
+ bh='Det vi bygger',cards=[('nora','prod-nora','Nora','','Svarar varje förfrågan direkt, på kundens språk. Lämnar över dem som vill boka.','Läs om Nora'),
+   ('hasse','prod-hasse','Hasse','Pilot','En AI som håller koll på verksamheten åt dig: leverantörer, beställningar, fakturor och personal. Säger till när något behöver dig.','Läs om Hasse'),
+   ('el','prod-el','Experience Launch','','Google- och Meta-annonser för upplevelseföretag som säljer utomlands. Fast pris från EUR 850, klart på fyra veckor.','Läs om Experience Launch')],
  sh='Så fungerar Nora',st=[('Vi lär oss din verksamhet.','Dina paket, priser, vanliga frågor och hur du vill låta.'),('Nora går live där dina kunder redan skriver.','WhatsApp, formulär, mejl och Messenger.'),('Du ringer bara dem som vill boka.','Nora lämnar över med hela konversationen.')],
  ch='Cold Experience fick 1 300 förfrågningar. De ringde bara dem som ville boka.',cp='Cold Experience säljer veckolånga vinterupplevelser i Lappland till gäster från hela Europa. Förfrågningarna kom snabbare än de hann svara, och på fler språk än de talade. Nora svarar nu alla direkt, skickar bilder, frågar om gästen vill prata i telefon och lämnar över de varma. På fyra månader gav det bokningar för 750 000 kr.',
  prh='Ingen startavgift. Du betalar för resultat.',pri=[('1 000 kr','per varm lead'),('10 %','av försäljningen som Nora har gett dig')],free='De första 5 varma leadsen är gratis. Ingen bindningstid.',
@@ -136,9 +137,9 @@ H={
  b1=('Try Nora yourself','#kontakt'),b2=('Book a call','#kontakt'),
  stats=[('SEK 750,000','in bookings in four months'),('1,300+','inquiries answered'),('6+ languages','around the clock')],src='Nora at Cold Experience, Swedish Lapland',
  ph='Everything depends on you.',pl=["Customers get in touch when you can't answer, and choose someone else.",'Follow-ups never happen, because something more urgent always comes first.','Your evenings go to admin instead of your customers or your family.'],
- bh='What we build',cards=[('nora','obj-nora','Nora','','Answers every inquiry instantly, in your customer\'s language. Hands over the ones ready to book.','About Nora'),
-   ('hasse','obj-hasse','Hasse','Pilot','An AI that keeps an eye on your business: suppliers, orders, invoices and staff. Tells you when something needs you.','About Hasse'),
-   ('el','obj-el','Experience Launch','','Google and Meta ads for experience companies selling abroad. Fixed price from EUR 850, live in four weeks.','About Experience Launch')],
+ bh='What we build',cards=[('nora','prod-nora','Nora','','Answers every inquiry instantly, in your customer\'s language. Hands over the ones ready to book.','About Nora'),
+   ('hasse','prod-hasse','Hasse','Pilot','An AI that keeps an eye on your business: suppliers, orders, invoices and staff. Tells you when something needs you.','About Hasse'),
+   ('el','prod-el','Experience Launch','','Google and Meta ads for experience companies selling abroad. Fixed price from EUR 850, live in four weeks.','About Experience Launch')],
  sh='How Nora works',st=[('We learn your business.','Your packages, prices, common questions and your tone.'),('Nora goes live where your customers already write.','WhatsApp, forms, email and Messenger.'),('You only call the ones ready to book.','Nora hands them over with the full conversation.')],
  ch='Cold Experience got 1,300 inquiries. They only called the ones ready to book.',cp='Cold Experience sells week-long winter experiences in Swedish Lapland to guests from all over Europe. Inquiries came in faster than they could reply, in more languages than they spoke. Nora now answers every one instantly, sends photos, asks if the guest wants a call and hands over the warm ones. In four months that led to bookings worth SEK 750,000.',
  prh='No setup fee. You pay for results.',pri=[('EUR 90','per warm lead'),('10%','of the sales Nora brings you')],free='Your first 5 warm leads are free. No lock-in.',
@@ -164,7 +165,7 @@ for l,c in H.items():
 <p class="src">{E(c['src'])}</p></div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv">{E(c['ph'])}</h2><div class="rv">{ticks([E(x) for x in c['pl']])}</div></div></section>
 <section class="kalk band" style="padding-top:0"><div class="wrap"><h2 class="rv">{E(c['bh'])}</h2>
-<div class="cards">{''.join(f'<a class="card rv" href="{FILES[l][k]}"><img src="/v2/img/{img}.webp" alt="" loading="lazy"><div>'+(f'<span class="pill">{E(pl)}</span>' if pl else '')+f'<h3>{E(t)}</h3><p>{E(d)}</p><span class="more">{E(mo)}</span></div></a>' for k,img,t,pl,d,mo in c['cards'])}</div>
+<div class="cards">{''.join(f'<a class="card rv" href="{FILES[l][k]}"><img src="/v2/img/{img}-{l}.webp" alt="{E(ALT[l][img])}" loading="lazy"><div>'+(f'<span class="pill">{E(pl)}</span>' if pl else '')+f'<h3>{E(t)}</h3><p>{E(d)}</p><span class="more">{E(mo)}</span></div></a>' for k,img,t,pl,d,mo in c['cards'])}</div>
 <p class="rv" style="margin-top:40px"><a class="btn line" href="{FILES[l]['svc']}">{E(m['svc'])}</a></p></div></section>
 <section class="betong band"><div class="wrap"><h2 class="rv">{E(c['sh'])}</h2>{steps(c['st'])}</div></section>
 <section class="titan band case"><div class="wrap two"><blockquote class="rv">{E(c['ch'])}</blockquote><div class="rv"><p>{E(c['cp'])}</p><a class="btn line" href="{FILES[l]['case']}">{E(m['case'])}</a></div></div></section>
@@ -200,7 +201,7 @@ for l,c in N.items():
 <section class="kalk phero"><div class="wrap grid">
 <div class="rv"><h1 style="font-size:clamp(44px,6.4vw,92px)">{E(c['h1'])}</h1><p class="sub">{E(c['sub'])}</p>
 <div class="btns"><a class="btn solid" href="#kontakt">{E(c['b1'])}</a><a class="btn line" href="#pris">{E(c['b2'])}</a></div></div>
-<img class="rv" src="/v2/img/obj-nora.webp" alt=""></div></section>
+<img class="rv" src="/v2/img/prod-nora-{l}.webp" alt="{E(ALT[l]['prod-nora'])}"></div></section>
 <section class="betong band"><div class="wrap two"><h2 class="rv">{E(c['fh'])}</h2><p class="rv" style="font-size:19px">{E(c['fp'])}</p></div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv">{E(c['wh'])}</h2><div class="rv">{ticks([f'<b>{E(a)}</b> {E(b)}' for a,b in c['wl']])}</div></div></section>
 <section class="titan band"><div class="wrap"><h2 class="rv">{E(c['hh'])}</h2>{steps(c['st'])}</div></section>
@@ -239,9 +240,8 @@ for l,c in A.items():
 <section class="kalk phero"><div class="wrap grid">
 <div class="rv"><span class="pill">Pilot</span><h1 style="font-size:clamp(40px,5.6vw,80px)">{E(c['h1'])}</h1><p class="sub">{E(c['sub'])}</p>
 <div class="btns"><a class="btn solid" href="#boka">{E(c['b1'])}</a><a class="btn line" href="#hur">{E(c['b2'])}</a></div></div>
-<img class="rv" src="/v2/img/obj-hasse.webp" alt=""></div></section>
+<img class="rv" src="/v2/img/prod-hasse-{l}.webp" alt="{E(ALT[l]['prod-hasse'])}"></div></section>
 <section class="kalk band" style="padding-top:0"><div class="wrap two"><h2 class="rv">{E(c['ph'])}</h2><div class="rv">{ticks([f'<b>{E(a)}</b> {E(b)}' for a,b in c['pl']])}</div></div></section>
-<section class="env"><img src="/v2/img/env-hasse.webp" alt="" data-speed=".08" loading="lazy"><div class="wrap"></div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv">{E(c['wh'])}</h2><div class="rv">{ticks([f'<b>{E(a)}</b> {E(b)}' for a,b in c['wl']])}</div></div></section>
 <section class="titan band" id="hur"><div class="wrap"><h2 class="rv">{E(c['hh'])}</h2>{steps(c['st'])}</div></section>
 <section class="betong band"><div class="wrap two"><h2 class="rv">{E(c['pih'])}</h2><div class="rv"><p style="font-size:19px">{E(c['pip'])}</p><a class="btn solid" href="#boka">{E(c['b1'])}</a></div></div></section>
@@ -285,7 +285,7 @@ for l,c in X.items():
 <section class="kalk phero"><div class="wrap grid">
 <div class="rv"><h1 style="font-size:clamp(52px,7vw,100px)">Experience Launch</h1><p style="font:400 clamp(24px,2.6vw,34px)/1.15 var(--serif);max-width:24ch">{E(c['h2'])}</p><p class="sub">{E(c['sub'])}</p>
 <div class="btns"><a class="btn solid" href="#ingar">{E(c['b1'])}</a><a class="btn line" href="{CAL}">{E(c['b2'])}</a></div></div>
-<img class="rv" src="/v2/img/obj-el.webp" alt=""></div></section>
+<img class="rv" src="/v2/img/prod-el-{l}.webp" alt="{E(ALT[l]['prod-el'])}"></div></section>
 <section class="env"><img src="/v2/img/env-el.webp" alt="" data-speed=".08" loading="lazy"><div class="wrap"><div class="panel rv"><h2 style="font-size:clamp(34px,4.4vw,56px)">{E(c['ph'])}</h2></div></div></section>
 <section class="kalk band"><div class="wrap">{ticks([E(x) for x in c['pl']])}</div></section>
 <section class="titan band" id="ingar"><div class="wrap"><h2 class="rv">{E(c['ih'])}</h2>
