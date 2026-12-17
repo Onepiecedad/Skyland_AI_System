@@ -194,3 +194,8 @@ form button[disabled]{opacity:.6;cursor:wait}
 .lb .x{position:absolute;top:10px;right:12px;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);background:none;color:#EDEEF0;font:300 26px var(--sans);cursor:pointer;z-index:2}
 .lb .dots{padding-bottom:18px}
 .lb .dots button::before{background:#4E545B}.lb .dots button[aria-current]::before{background:#EDEEF0}
+/* case cards: 2 columns, external links */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}
+@media (max-width:800px){.cases{grid-template-columns:1fr;gap:48px}}
+.ext{display:inline-block;margin-top:6px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:8px 0}
+.ext:hover{text-decoration-thickness:2px}

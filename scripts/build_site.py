@@ -316,7 +316,7 @@ for l,c in X.items():
 S={
 'sv':dict(title='Tjänster: Skyland AI Solutions',desc='Hemsidor som säljer, annonser i Meta och Google och Skyland-systemet. Fast pris eller abonnemang, priset sätts innan vi börjar.',
  h1='Mer än Nora.',sub='Utöver våra produkter bygger vi det som får kunderna att hitta dig och det som håller ordning på dem när de väl har hört av sig.',
- items=[('Hemsidor som säljer','Snabba, egna sajter med bokning, formulär och SEO, byggda för att ge förfrågningar och inte bara se bra ut. Du äger din domän och ditt innehåll. Från 14 990 kr exklusive moms.',['gkmk.se, ny sajt för Göteborgs Krav Maga Klubb','Flerspråkig bokningssajt för Cold Experience'],None),
+ items=[('Hemsidor som säljer','Snabba, egna sajter med bokning, formulär och SEO, byggda för att ge förfrågningar och inte bara se bra ut. Du äger din domän och ditt innehåll. Från 14 990 kr exklusive moms.',['gkmk.se, ny sajt för Göteborgs Krav Maga Klubb','bjornolssonmusic.com, artistsajt med 3D-galleri','Flerspråkig bokningssajt för Cold Experience'],None),
         ('Annonser','Vi sätter upp och sköter dina annonser i Google och Meta. Uppstart från 4 990 kr, drift från 1 990 kr i månaden, ingen bindningstid.',['Kampanjer för lokala företag och butiker','Experience Launch för upplevelseföretag med utländska gäster'],('el','Läs om annonser')),
         ('Skyland-systemet','Kundregister, kundportal och alla kanaler i en inkorg: WhatsApp, mejl, formulär och Messenger. Som tjänst hos oss eller som egen instans.',['Portal där du ser varje kund och konversation','Kopplas till Nora och Hasse'],None),
         ('Annat vi bygger','När behovet inte passar en färdig produkt bygger vi det: AI-telefonist, automatisk uppföljning, reaktivering av gamla kunder och integrationer mellan dina system.',[],None)],
@@ -324,7 +324,7 @@ S={
  kh='Vad behöver du?',kp='Berätta i formuläret. Nora svarar direkt, och Joakim hör av sig.'),
 'en':dict(title='Services: Skyland AI Solutions',desc='Websites that sell, Meta and Google ads and the Skyland system. Fixed price or subscription, priced before we start.',
  h1='More than Nora.',sub='Beyond our products we build what helps customers find you, and what keeps them in order once they get in touch.',
- items=[('Websites that sell','Fast, custom sites with booking, forms and SEO, built to bring in inquiries, not just to look good. You own your domain and your content. From SEK 14,990 excluding VAT.',['gkmk.se, a new site for a Krav Maga club in Gothenburg','Multilingual booking site for Cold Experience'],None),
+ items=[('Websites that sell','Fast, custom sites with booking, forms and SEO, built to bring in inquiries, not just to look good. You own your domain and your content. From SEK 14,990 excluding VAT.',['gkmk.se, a new site for a Krav Maga club in Gothenburg','bjornolssonmusic.com, an artist site with a 3D gallery','Multilingual booking site for Cold Experience'],None),
         ('Ads','We set up and run your Google and Meta ads. Setup from SEK 4,990, management from SEK 1,990 a month, no lock-in.',['Campaigns for local businesses and shops','Experience Launch for experience companies with guests from abroad'],('el','About ads')),
         ('The Skyland system','Customer records, a customer portal and every channel in one inbox: WhatsApp, email, forms and Messenger. Hosted by us or as your own instance.',['A portal where you see every customer and conversation','Connects to Nora and Hasse'],None),
         ('Other things we build',"When the need doesn't fit a ready product, we build it: AI receptionist, automated follow-up, reactivating past customers and integrations between your systems.",[],None)],
@@ -347,24 +347,30 @@ for l,c in S.items():
 
 # ---------- CASE ----------
 C={
-'sv':dict(title='Case: Skyland AI Solutions',desc='Cold Experience, Göteborgs Krav Maga Klubb och MarinMekaniker. Vad vi byggde och vad det gav.',
+'sv':dict(title='Case: Skyland AI Solutions',desc='Cold Experience, Göteborgs Krav Maga Klubb, Björn Olsson, All Gold Tattoo och MarinMekaniker. Vad vi byggde och vad det gav.',
  h1='Det vi har byggt.',sub='Riktiga kunder, riktiga system. Siffrorna gäller december 2026.',
  ce=dict(lab='Nora · Upplevelser',h='Cold Experience fick 1 300 förfrågningar. De ringde bara dem som ville boka.',intro='Cold Experience säljer veckolånga vinterupplevelser i Lappland till gäster från hela Europa.',
    before='Förfrågningarna kom snabbare än de hann svara, och på fler språk än de talade. Gäster som skrev på kvällen fick vänta till nästa dag.',
    built=['Nora svarar alla förfrågningar direkt, på WhatsApp, i formulär och via mejl.','Hon svarar på gästens språk och skickar bilder och detaljer om paketen.','Hon frågar om gästen vill prata i telefon och lämnar över de varma med hela konversationen.','En översikt där varje förfrågan och varje överlämning syns.'],
    stats=[('750 000 kr','i bokningar på fyra månader'),('1 300+','förfrågningar besvarade'),('6+','språk, dygnet runt')]),
- gk=dict(lab='Hemsida · Annonser',h='Göteborgs Krav Maga Klubb',p='En ny, snabb sajt på gkmk.se som publicerades i oktober 2026. Vi sköter sajten och kör klubbens annonser.'),
- mm=dict(lab='Skyland-systemet',h='MarinMekaniker',p='Ett komplett system för en marinmekaniker på Göteborgskusten: produktkatalog, orderhantering och ett kundregister som känner igen kunden på mejl eller telefon.'),
+ cards=[dict(lab='Hemsida · Annonser',h='Göteborgs Krav Maga Klubb',p='En ny, snabb sajt på gkmk.se som publicerades i oktober 2026. Vi sköter sajten och kör klubbens annonser.',url='https://gkmk.se',lt='Besök gkmk.se'),
+  dict(lab='Hemsida',h='Björn Olsson',p='En personlig sajt för en musikproducent och artist, med ett 3D-galleri som rör sig i takt med musiken.',url='https://bjornolssonmusic.com',lt='Besök bjornolssonmusic.com'),
+  dict(lab='Annonser',h='All Gold Tattoo',p='Ett annonssystem för en tatueringsstudio som sållar ut de varma leadsen från Meta-annonserna. Varje lead får ett sms, och studion får bara besked om dem som svarar. Ny hemsida med bokning är på väg.'),
+  dict(lab='Skyland-systemet',h='MarinMekaniker',p='Ett komplett system för en marinmekaniker på Göteborgskusten: produktkatalog, orderhantering och ett kundregister som känner igen kunden på mejl eller telefon.')],
+ celink=('https://coldexperience.se','Besök coldexperience.se'),
  before='Utgångsläget',built='Det vi byggde',res='Resultatet',
  kh='Vill du ha samma resultat?',kp='Berätta om ditt företag. Nora svarar direkt, och Joakim hör av sig.'),
-'en':dict(title='Case: Skyland AI Solutions',desc='Cold Experience, a Krav Maga club in Gothenburg and MarinMekaniker. What we built and what it delivered.',
+'en':dict(title='Case: Skyland AI Solutions',desc='Cold Experience, a Krav Maga club in Gothenburg, Björn Olsson, All Gold Tattoo and MarinMekaniker. What we built and what it delivered.',
  h1="What we've built.",sub='Real customers, real systems. Figures as of December 2026.',
  ce=dict(lab='Nora · Experiences',h='Cold Experience got 1,300 inquiries. They only called the ones ready to book.',intro='Cold Experience sells week-long winter experiences in Swedish Lapland to guests from all over Europe.',
    before='Inquiries came in faster than they could reply, in more languages than they spoke. Guests who wrote in the evening waited until the next day.',
    built=['Nora answers every inquiry instantly, on WhatsApp, in forms and by email.',"She replies in the guest's language and sends photos and details about the packages.",'She asks if the guest wants a call and hands over the warm ones with the full conversation.','An overview showing every inquiry and every handover.'],
    stats=[('SEK 750,000','in bookings in four months'),('1,300+','inquiries answered'),('6+','languages, around the clock')]),
- gk=dict(lab='Website · Ads',h='Göteborgs Krav Maga Klubb',p="A new, fast site at gkmk.se, launched in October 2026. We run the site and the club's ads."),
- mm=dict(lab='The Skyland system',h='MarinMekaniker',p='A complete system for a marine mechanic on the Gothenburg coast: product catalogue, order management and customer records that recognise the customer by email or phone.'),
+ cards=[dict(lab='Website · Ads',h='Göteborgs Krav Maga Klubb',p="A new, fast site at gkmk.se, launched in October 2026. We run the site and the club's ads.",url='https://gkmk.se',lt='Visit gkmk.se'),
+  dict(lab='Website',h='Björn Olsson',p='A personal site for a music producer and artist, with a 3D gallery that moves in time with the music.',url='https://bjornolssonmusic.com',lt='Visit bjornolssonmusic.com'),
+  dict(lab='Ads',h='All Gold Tattoo',p="An ad system for a tattoo studio that filters the warm leads out of its Meta ads. Every lead gets a text message, and the studio only hears about the ones who reply. A new website with booking is on the way."),
+  dict(lab='The Skyland system',h='MarinMekaniker',p='A complete system for a marine mechanic on the Gothenburg coast: product catalogue, order management and customer records that recognise the customer by email or phone.')],
+ celink=('https://coldexperience.se','Visit coldexperience.se'),
  before='Before',built='What we built',res='The result',
  kh='Want the same result?',kp='Tell us about your business. Nora replies right away, and Joakim gets in touch.')}
 for l,c in C.items():
@@ -376,9 +382,8 @@ for l,c in C.items():
 <h2 class="rv" style="max-width:20ch">{E(ce['h'])}</h2><p class="rv" style="font-size:19px">{E(ce['intro'])}</p>
 <div class="stats" style="margin-top:64px">{''.join(f'<div class="stat rv"><b class="chrome">{E(a)}</b><span>{E(b)}</span></div>' for a,b in ce['stats'])}</div></div></section>
 <section class="kalk band"><div class="wrap two"><h3 class="rv">{E(c['before'])}</h3><p class="rv" style="font-size:19px">{E(ce['before'])}</p></div>
-<div class="wrap two" style="margin-top:64px"><h3 class="rv">{E(c['built'])}</h3><div class="rv">{ticks([E(x) for x in ce['built']])}</div></div></section>
-<section class="betong band"><div class="wrap two"><div class="rv"><span class="pill">{E(c['gk']['lab'])}</span><h2>{E(c['gk']['h'])}</h2><p style="font-size:18px">{E(c['gk']['p'])}</p></div>
-<div class="rv"><span class="pill">{E(c['mm']['lab'])}</span><h2>{E(c['mm']['h'])}</h2><p style="font-size:18px">{E(c['mm']['p'])}</p></div></div></section>
+<div class="wrap two" style="margin-top:64px"><h3 class="rv">{E(c['built'])}</h3><div class="rv">{ticks([E(x) for x in ce['built']])}<a class="ext" href="{c['celink'][0]}" target="_blank" rel="noopener">{E(c['celink'][1])} ↗</a></div></div></section>
+<section class="betong band"><div class="wrap cases">{''.join(f'<div class="rv"><span class="pill">{E(d["lab"])}</span><h2>{E(d["h"])}</h2><p style="font-size:18px">{E(d["p"])}</p>' + (f'<a class="ext" href="{d["url"]}" target="_blank" rel="noopener">{E(d["lt"])} ↗</a>' if d.get('url') else '') + '</div>' for d in c['cards'])}</div></section>
 {contact(l,c['kh'],c['kp'],'case')}
 </main>
 '''
