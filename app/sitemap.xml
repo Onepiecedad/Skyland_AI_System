@@ -2,30 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://skylandai.se/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://skylandai.se/integritetspolicy.html</loc>
-    <lastmod>2026-09-03</lastmod>
+    <loc>https://skylandai.se/nora/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://skylandai.se/om-skyland/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <loc>https://skylandai.se/hasse/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://skylandai.se/kontakt/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <loc>https://skylandai.se/experience-launch/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/tjanster/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://skylandai.se/case/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/om-skyland/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/kontakt/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/nora/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/hasse/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/experience-launch/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/services/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/case/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/about/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/en/contact/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://skylandai.se/case/cold-experience/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://skylandai.se/case/marinmekaniker/</loc>
-    <lastmod>2026-09-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://skylandai.se/integritetspolicy.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
