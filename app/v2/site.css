@@ -199,3 +199,16 @@ form button[disabled]{opacity:.6;cursor:wait}
 @media (max-width:800px){.cases{grid-template-columns:1fr;gap:48px}}
 .ext{display:inline-block;margin-top:6px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:8px 0}
 .ext:hover{text-decoration-thickness:2px}
+/* scroll to top: appears after the first screen, satin steel, thumb-sized on mobile */
+.totop{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:90;width:52px;height:52px;border-radius:50%;border:1px solid #9A9FA5;
+ background:linear-gradient(145deg,#F2F3F4 0%,#D3D6DA 50%,#B9BDC2 100%);color:#0D0F12;display:grid;place-items:center;cursor:pointer;
+ box-shadow:0 6px 20px rgba(13,15,18,.3),inset 0 1px 0 rgba(255,255,255,.7);
+ opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:linear-gradient(145deg,#FAFAFB 0%,#DDE0E3 50%,#C4C8CC 100%)}
+.totop:active{transform:scale(.94)}
+.totop:focus-visible{outline:2px solid #878C91;outline-offset:3px}
+.totop svg{width:20px;height:20px;stroke-width:1.8;transition:transform .3s}
+.totop:hover svg{transform:translateY(-2px)}
+@media (min-width:801px){.totop{width:48px;height:48px;right:28px;bottom:28px}}
+@media (prefers-reduced-motion:reduce){.totop,.totop svg{transition:none}}

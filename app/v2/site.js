@@ -72,3 +72,19 @@ document.querySelectorAll('.gal').forEach(g => {
     lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
   }));
 });
+
+/* Scroll to top: shown once the visitor is past the first screen. */
+(() => {
+  const sv = document.documentElement.lang === 'sv';
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'totop';
+  b.setAttribute('aria-label', sv ? 'Till toppen' : 'Back to top');
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(b);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  let t = false;
+  const upd = () => { b.classList.toggle('on', scrollY > innerHeight * 0.9); t = false; };
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
