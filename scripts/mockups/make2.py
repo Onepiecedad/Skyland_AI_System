@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 E = html.escape
 D = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('m1', os.path.join(D, 'make.py')); m1 = importlib.util.module_from_spec(spec)
-src = open(os.path.join(D, 'make.py')).read().split('async def main')[0]; exec(src, m1.__dict__)
+src = open(os.path.join(D, 'make.py')).read().split('\nasync def main')[0]; exec(src, m1.__dict__)
 CSS = m1.CSS.replace('body{width:900px;height:900px', 'body{width:1200px;height:800px').replace('.scene{position:relative;width:900px;height:900px', '.scene{position:relative;width:1200px;height:800px') + """
 .win{position:absolute;background:#FAFAF8;border:1px solid #C9CCCF;box-shadow:0 40px 80px -40px rgba(13,15,18,.4);overflow:hidden}
 .wbar{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #E2E1DC;background:#F1F0EC}

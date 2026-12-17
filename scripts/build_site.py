@@ -3,22 +3,23 @@ import html, os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','app')
 SITE='https://skylandai.se'
 CAR={'sv': {'h': 'Så ser det ut', 'lab': 'Exempel på hur Nora arbetar', 'prev': 'Föregående', 'next': 'Nästa', 's': [('chat', 'Svarar på kvällen, på gästens språk', 'En tysk gäst skriver 22:47. Nora svarar med bilder och frågar om hon vill bli uppringd.'), ('crm', 'Alla förfrågningar på en tavla', 'Nora sorterar i Pratar, Överlämnad, Tyst och Bokad. Du ser direkt vem som är varm.'), ('morning', 'Tyst på natten, samlat på morgonen', 'Inget plingar mellan 22 och 07. Nattens varma kommer i ett kort klockan 07:00.'), ('langs', 'Sex språk på samma gång', 'Tyska, engelska, polska, franska, italienska och svenska. Nora svarar alla på deras eget språk.'), ('limits', 'Hon vet sina gränser', 'Datum utanför paketen lämnas över till dig. När du själv tar över håller hon tyst.')]}, 'en': {'h': 'See Nora at work', 'lab': 'Examples of how Nora works', 'prev': 'Previous', 'next': 'Next', 's': [('chat', 'Answers in the evening, in the guest’s language', 'A German guest writes at 22:47. Nora replies with photos and asks if she wants a call.'), ('crm', 'Every inquiry on one board', 'Nora sorts them into Talking, Handed over, Silent and Booked. You see at once who is warm.'), ('morning', 'Quiet at night, together in the morning', 'Nothing pings between 22 and 07. The night’s warm leads arrive in one card at 07:00.'), ('langs', 'Six languages at once', 'German, English, Polish, French, Italian and Swedish. Nora answers everyone in their own language.'), ('limits', 'She knows her limits', 'Dates outside the packages are handed to you. When you take over yourself, she stays quiet.')]}}
+GAL={'hasse': {'sv': [('hasse-chat', 'Frågar innan något blir fel', 'Leveransen kom inte i går. Hasse frågar om han ska ringa grossisten och föreslår att beställa havremjölk som vanligt.'), ('hasse-inv', 'Fakturor som redan är kontrollerade', 'Hasse stämmer av varje faktura mot beställning och leverans. Det som stämmer godkänner du med ett tryck, avvikelser flaggas.'), ('hasse-staff', 'Personalen vet vad som gäller', 'Varje anställd ser sitt pass, sina uppgifter och rutinerna i en egen portal, i stället för fem appar.'), ('hasse-week', 'Veckan på en skärm', 'Försäljning, ärenden Hasse löste och det som väntar på dig, plus vad han föreslår till nästa vecka.')], 'en': [('hasse-chat', 'Asks before something goes wrong', 'Yesterday’s delivery never came. Hasse asks whether to call the wholesaler and suggests the usual oat milk order.'), ('hasse-inv', 'Invoices already checked', 'Hasse matches every invoice against order and delivery. Approve the ones that match with one tap, differences are flagged.'), ('hasse-staff', 'Staff know what to do', 'Every employee sees their shift, tasks and routines in their own portal, instead of five apps.'), ('hasse-week', 'The week on one screen', 'Sales, issues Hasse solved and what is waiting for you, plus what he suggests for next week.')]}, 'el': {'sv': [('ads-pair', 'Samma budskap i Google och på Instagram', 'Sökannonsen fångar dem som letar nu. Instagram når dem som inte har börjat leta än.'), ('ads-camp', 'Du ser vad pengarna ger', 'Budget, förfrågningar och vad varje förfrågan kostar, vecka för vecka.'), ('ads-wa', 'Klick på annonsen, svar direkt', 'Annonsen kan leda till WhatsApp där Nora svarar på en gång, även på kvällen.'), ('ads-report', 'En kort rapport varje månad', 'Vad som fungerade, vad vi ändrar och vad vi testar härnäst. På ren svenska.')], 'en': [('ads-pair', 'The same message on Google and Instagram', 'The search ad catches people looking right now. Instagram reaches those who have not started looking yet.'), ('ads-camp', 'See what the money brings', 'Budget, inquiries and what each inquiry costs, week by week.'), ('ads-wa', 'Click the ad, get an answer', 'The ad can lead to WhatsApp where Nora replies at once, evenings too.'), ('ads-report', 'A short report every month', 'What worked, what we change and what we test next. In plain language.')]}}
 ALT={'sv': {'prod-nora': 'Exempel: Nora svarar en tysk gäst på WhatsApp klockan 22:47 och lämnar över en varm lead', 'prod-hasse': 'Exempel: Hasse frågar ägaren om en utebliven leverans och en beställning', 'prod-el': 'Exempel: en Google-annons och en Instagram-annons på tyska för en upplevelse i Lappland'}, 'en': {'prod-nora': 'Example: Nora answers a German guest on WhatsApp at 22:47 and hands over a warm lead', 'prod-hasse': 'Example: Hasse asks the owner about a missed delivery and an order', 'prod-el': 'Example: a Google ad and an Instagram ad in German for an experience in Lapland'}}
 CAL='https://cal.com/joakim-landqvist-yrcioq/15min'
 E=html.escape
 
 LOGO='''<svg viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9CDD1"/><stop offset=".45" stop-color="#8A9097"/><stop offset="1" stop-color="#5E646C"/></linearGradient></defs><path fill="url(#sc)" d="M50 0 100 80H91L50 13 9 80H0Z"/><path fill="url(#sc)" d="M47.5 33 26 80h21.5z"/><path fill="url(#sc)" d="M53 47v33h14z"/></svg>'''
 
-FILES={'sv':{'home':'/','nora':'/nora/','hasse':'/hasse/','el':'/experience-launch/','svc':'/tjanster/','case':'/case/','about':'/om-skyland/','contact':'/kontakt/'},
-       'en':{'home':'/en/','nora':'/en/nora/','hasse':'/en/hasse/','el':'/en/experience-launch/','svc':'/en/services/','case':'/en/case/','about':'/en/about/','contact':'/en/contact/'}}
+FILES={'sv':{'home':'/','nora':'/nora/','hasse':'/hasse/','el':'/annonser/','svc':'/tjanster/','case':'/case/','about':'/om-skyland/','contact':'/kontakt/'},
+       'en':{'home':'/en/','nora':'/en/nora/','hasse':'/en/hasse/','el':'/en/ads/','svc':'/en/services/','case':'/en/case/','about':'/en/about/','contact':'/en/contact/'}}
 
 UI={
-'sv':{'nav':[('nora','Nora'),('hasse','Hasse'),('el','Experience Launch'),('svc','Tjänster'),('case','Case'),('about','Om'),('contact','Kontakt')],
- 'menu':'Meny', 'foot':'Skyland AI Solutions · Göteborg · joakim@skylandai.se','fnav':[('nora','Nora'),('hasse','Hasse'),('el','Experience Launch'),('svc','Tjänster'),('case','Case'),('about','Om'),('contact','Kontakt')],
+'sv':{'nav':[('nora','Nora'),('hasse','Hasse'),('el','Annonser'),('svc','Tjänster'),('case','Case'),('about','Om'),('contact','Kontakt')],
+ 'menu':'Meny', 'foot':'Skyland AI Solutions · Göteborg · joakim@skylandai.se','fnav':[('nora','Nora'),('hasse','Hasse'),('el','Annonser'),('svc','Tjänster'),('case','Case'),('about','Om'),('contact','Kontakt')],
  'form':{'name':'Namn','mail':'E-post','co':'Företag','msg':'Vad äter din tid?','send':'Skicka till Nora'},
  'talk':'Prata med Nora','write':'Skriv till Nora','tap':'Tryck för att prata med Nora'},
-'en':{'nav':[('nora','Nora'),('hasse','Hasse'),('el','Experience Launch'),('svc','Services'),('case','Case'),('about','About'),('contact','Contact')],
- 'menu':'Menu','foot':'Skyland AI Solutions · Gothenburg, Sweden · joakim@skylandai.se','fnav':[('nora','Nora'),('hasse','Hasse'),('el','Experience Launch'),('svc','Services'),('case','Case'),('about','About'),('contact','Contact')],
+'en':{'nav':[('nora','Nora'),('hasse','Hasse'),('el','Ads'),('svc','Services'),('case','Case'),('about','About'),('contact','Contact')],
+ 'menu':'Menu','foot':'Skyland AI Solutions · Gothenburg, Sweden · joakim@skylandai.se','fnav':[('nora','Nora'),('hasse','Hasse'),('el','Ads'),('svc','Services'),('case','Case'),('about','About'),('contact','Contact')],
  'form':{'name':'Name','mail':'Email','co':'Company','msg':"What's eating your time?",'send':'Send to Nora'},
  'talk':'Talk to Nora','write':'Write to Nora','tap':'Tap to talk to Nora'}}
 
@@ -106,6 +107,16 @@ def contact(l,h,p,idp):
 </div></section>
 '''
 
+def gallery(l,key):
+    items=[('nora-'+k,a,b) for k,a,b in CAR[l]['s']] if key=='nora' else GAL[key][l]
+    lab={'sv':'Exempel','en':'Example'}[l]
+    figs=''
+    for i,(k,a,b) in enumerate(items):
+        lazy=' loading="lazy"' if i else ''
+        figs+=f'<figure><button class="zoom" type="button" aria-label="{E(a)}"><img src="/v2/img/{k}-{l}.webp" alt="{lab}: {E(a)}" width="1800" height="1200"{lazy}></button><details><summary>{E(a)}</summary><p>{E(b)}</p></details></figure>'
+    dots=''.join(f'<button type="button" aria-label="{i+1} / {len(items)}"></button>' for i in range(len(items)))
+    return f'<div class="gal rv" aria-roledescription="carousel"><div class="car" tabindex="0">{figs}</div><div class="dots">{dots}</div></div>'
+
 def faq(items):
     return '<div class="faq rv">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in items)+'</div>'
 
@@ -125,7 +136,7 @@ H={
  ph='Allt hänger på dig.',pl=['Kunder hör av sig när du inte kan svara, och väljer någon annan.','Uppföljningen blir aldrig gjord, för det finns alltid något mer akut.','Kvällarna går åt till administration i stället för till kunderna eller familjen.'],
  bh='Det vi bygger',cards=[('nora','prod-nora','Nora','','Svarar varje förfrågan direkt, på kundens språk. Lämnar över dem som vill boka.','Läs om Nora'),
    ('hasse','prod-hasse','Hasse','Pilot','En AI som håller koll på verksamheten åt dig: leverantörer, beställningar, fakturor och personal. Säger till när något behöver dig.','Läs om Hasse'),
-   ('el','prod-el','Experience Launch','','Google- och Meta-annonser för upplevelseföretag som säljer utomlands. Fast pris från EUR 850, klart på fyra veckor.','Läs om Experience Launch')],
+   ('el','prod-el','Annonser','','Vi sätter upp och sköter dina annonser i Google och Meta. Uppstart från 4 990 kr, ingen bindningstid.','Läs om annonser')],
  sh='Så fungerar Nora',st=[('Vi lär oss din verksamhet.','Dina paket, priser, vanliga frågor och hur du vill låta.'),('Nora går live där dina kunder redan skriver.','WhatsApp, formulär, mejl och Messenger.'),('Du ringer bara dem som vill boka.','Nora lämnar över med hela konversationen.')],
  ch='Cold Experience fick 1 300 förfrågningar. De ringde bara dem som ville boka.',cp='Cold Experience säljer veckolånga vinterupplevelser i Lappland till gäster från hela Europa. Förfrågningarna kom snabbare än de hann svara, och på fler språk än de talade. Nora svarar nu alla direkt, skickar bilder, frågar om gästen vill prata i telefon och lämnar över de varma. På fyra månader gav det bokningar för 750 000 kr.',
  prh='Ingen startavgift. Du betalar för resultat.',pri=[('1 000 kr','per varm lead'),('10 %','av försäljningen som Nora har gett dig')],free='De första 5 varma leadsen är gratis. Ingen bindningstid.',
@@ -140,7 +151,7 @@ H={
  ph='Everything depends on you.',pl=["Customers get in touch when you can't answer, and choose someone else.",'Follow-ups never happen, because something more urgent always comes first.','Your evenings go to admin instead of your customers or your family.'],
  bh='What we build',cards=[('nora','prod-nora','Nora','','Answers every inquiry instantly, in your customer\'s language. Hands over the ones ready to book.','About Nora'),
    ('hasse','prod-hasse','Hasse','Pilot','An AI that keeps an eye on your business: suppliers, orders, invoices and staff. Tells you when something needs you.','About Hasse'),
-   ('el','prod-el','Experience Launch','','Google and Meta ads for experience companies selling abroad. Fixed price from EUR 850, live in four weeks.','About Experience Launch')],
+   ('el','prod-el','Ads','','We set up and run your Google and Meta ads. Setup from SEK 4,990, no lock-in.','About ads')],
  sh='How Nora works',st=[('We learn your business.','Your packages, prices, common questions and your tone.'),('Nora goes live where your customers already write.','WhatsApp, forms, email and Messenger.'),('You only call the ones ready to book.','Nora hands them over with the full conversation.')],
  ch='Cold Experience got 1,300 inquiries. They only called the ones ready to book.',cp='Cold Experience sells week-long winter experiences in Swedish Lapland to guests from all over Europe. Inquiries came in faster than they could reply, in more languages than they spoke. Nora now answers every one instantly, sends photos, asks if the guest wants a call and hands over the warm ones. In four months that led to bookings worth SEK 750,000.',
  prh='No setup fee. You pay for results.',pri=[('EUR 90','per warm lead'),('10%','of the sales Nora brings you')],free='Your first 5 warm leads are free. No lock-in.',
@@ -202,12 +213,9 @@ for l,c in N.items():
 <section class="kalk phero"><div class="wrap grid">
 <div class="rv"><h1 style="font-size:clamp(44px,6.4vw,92px)">{E(c['h1'])}</h1><p class="sub">{E(c['sub'])}</p>
 <div class="btns"><a class="btn solid" href="#kontakt">{E(c['b1'])}</a><a class="btn line" href="#pris">{E(c['b2'])}</a></div></div>
-<img class="rv" src="/v2/img/prod-nora-{l}.webp" alt="{E(ALT[l]['prod-nora'])}"></div></section>
+{gallery(l,'nora')}</div></section>
 <section class="betong band"><div class="wrap two"><h2 class="rv">{E(c['fh'])}</h2><p class="rv" style="font-size:19px">{E(c['fp'])}</p></div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv">{E(c['wh'])}</h2><div class="rv">{ticks([f'<b>{E(a)}</b> {E(b)}' for a,b in c['wl']])}</div></div></section>
-<section class="betong band carousel" aria-roledescription="carousel" aria-label="{E(CAR[l]['lab'])}"><div class="wrap"><h2 class="rv">{E(CAR[l]['h'])}</h2>
-<div class="car" tabindex="0">{''.join(f'<figure><img src="/v2/img/nora-{k}-{l}.webp" alt="{E(CAR[l]["lab"])}: {E(a)}" loading="lazy" width="1800" height="1200"><figcaption><b>{E(a)}</b><span>{E(b)}</span></figcaption></figure>' for k,a,b in CAR[l]['s'])}</div>
-<div class="carnav"><button type="button" data-dir="-1" aria-label="{E(CAR[l]['prev'])}">←</button><button type="button" data-dir="1" aria-label="{E(CAR[l]['next'])}">→</button><output aria-live="polite"></output></div></div></section>
 <section class="titan band"><div class="wrap"><h2 class="rv">{E(c['hh'])}</h2>{steps(c['st'])}</div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv chrome" style="font-size:clamp(44px,6vw,84px)">{E(c['rh'])}</h2><p class="rv" style="font-size:19px">{E(c['rp'])}</p></div></section>
 <section class="betong band" id="pris"><div class="wrap"><h2 class="rv">{E(hc['prh'])}</h2>
@@ -244,7 +252,7 @@ for l,c in A.items():
 <section class="kalk phero"><div class="wrap grid">
 <div class="rv"><span class="pill">Pilot</span><h1 style="font-size:clamp(40px,5.6vw,80px)">{E(c['h1'])}</h1><p class="sub">{E(c['sub'])}</p>
 <div class="btns"><a class="btn solid" href="#boka">{E(c['b1'])}</a><a class="btn line" href="#hur">{E(c['b2'])}</a></div></div>
-<img class="rv" src="/v2/img/prod-hasse-{l}.webp" alt="{E(ALT[l]['prod-hasse'])}"></div></section>
+{gallery(l,'hasse')}</div></section>
 <section class="kalk band" style="padding-top:0"><div class="wrap two"><h2 class="rv">{E(c['ph'])}</h2><div class="rv">{ticks([f'<b>{E(a)}</b> {E(b)}' for a,b in c['pl']])}</div></div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv">{E(c['wh'])}</h2><div class="rv">{ticks([f'<b>{E(a)}</b> {E(b)}' for a,b in c['wl']])}</div></div></section>
 <section class="titan band" id="hur"><div class="wrap"><h2 class="rv">{E(c['hh'])}</h2>{steps(c['st'])}</div></section>
@@ -256,51 +264,48 @@ for l,c in A.items():
 '''
     write(FILES[l]['hasse'],s+foot(l))
 
-# ---------- EXPERIENCE LAUNCH ----------
+# ---------- ANNONSER (with Experience Launch as a variant) ----------
 X={
-'en':dict(title='Experience Launch: Skyland AI Solutions',desc='Google and Meta ads for experience companies selling abroad. Fixed price from EUR 850, live in four weeks.',
- h2='Google and Meta ads for experience companies selling abroad. Fixed price, live in four weeks.',sub='We set up Google Search and Meta ads for your foreign markets, from targeting to tracking, and hand you working accounts with a written review.',b1="See what's included",b2='Book a call',
- ph="Your guests are out there. They just don't know you exist.",pl=['Guests in Germany, Switzerland or the Netherlands search in their own language, and travel agencies take the top spots.','On Instagram and Facebook they dream about their next trip, but your experience never shows up in their feed.',"Ads in the wrong market or with the wrong targeting burn budget, and without tracking you can't tell which ones bring guests."],
- ih="What's included",both='Both channels',bl=[('Market review.',"Who your guests are, what they search for and what it costs, per country."),('Account structure per country.','Separate campaigns so each market can be steered on its own.'),('Tracking.','GA4, Google Ads conversions, Meta pixel and Conversions API, including a consent mode check.'),('Two-week review.',"A written summary of what's working and what to change.")],
- g='Google Search',gl=['Keywords and a travel negative list of 150+ terms that stop clicks from people who will never book.','Ads in up to two languages, with sitelinks, callouts and your photos.'],
- m='Meta (Facebook and Instagram)',ml=['Audiences per country, built around who actually books.','Up to 3 ad variants per language, made from your own photos and film.','Ads that lead to WhatsApp or a lead form, ready for Nora.'],
- ai="Add-on: AI film, EUR 850. A 15 to 30 second ad film made from your photos, one version per language. For when your own footage isn't enough.",
- prh='Fixed price. No monthly fee.',pri=[('EUR 850','first channel and market'),('EUR 450','each extra channel or market')],ex='Google in one market EUR 850. Google in two markets, or Google and Meta in one market, EUR 1,300. Google and Meta in two markets EUR 2,200.',
- pf='50% at start, 50% after the two-week review. Optional follow-up review about 60 days after launch: EUR 450. Included: two rounds of changes and four weeks of email support. Not included: your ad budget and changes to your website.',
- th='Four weeks',tl=[('Week 1','Market review and account structure.'),('Week 2','Keywords, ads and tracking. Campaigns go live.'),('Weeks 3 to 4','Data comes in. Review and written summary.')],
- nh='More guests means more inquiries.',np="When the ads start working, inquiries follow. That's where Nora comes in: she answers every one instantly, in the guest's language, and hands over the ones ready to book.",nb='Meet Nora',
- kh='Which markets do you want to reach?',kp='Tell us in the form. Nora replies right away, and Joakim gets in touch.'),
-'sv':dict(title='Experience Launch: Skyland AI Solutions',desc='Google- och Meta-annonser för upplevelseföretag som säljer utomlands. Fast pris från EUR 850, klart på fyra veckor.',
- h2='Google- och Meta-annonser för upplevelseföretag som säljer utomlands. Fast pris, klart på fyra veckor.',sub='Vi sätter upp Google Search och Meta-annonser för dina utländska marknader, från målgrupp till spårning, och lämnar över fungerande konton med en skriftlig genomgång.',b1='Se vad som ingår',b2='Boka ett samtal',
- ph='Dina gäster finns där ute. De vet bara inte att du finns.',pl=['Gäster i Tyskland, Schweiz eller Nederländerna söker på sitt eget språk, och resebyråerna tar topplatserna.','På Instagram och Facebook drömmer de om nästa resa, men din upplevelse dyker aldrig upp i deras flöde.','Annonser på fel marknad eller med fel målgrupp bränner budget, och utan spårning vet du inte vilka som ger gäster.'],
- ih='Vad som ingår',both='Båda kanalerna',bl=[('Marknadsgenomgång.','Vilka dina gäster är, vad de söker på och vad det kostar, per land.'),('Kontostruktur per land.','Separata kampanjer så att varje marknad kan styras för sig.'),('Spårning.','GA4, konverteringar i Google Ads, Meta-pixel och Conversions API, inklusive kontroll av consent mode.'),('Genomgång efter två veckor.','En skriftlig sammanfattning av vad som fungerar och vad som bör ändras.')],
- g='Google Search',gl=['Sökord och en negativlista för resor med 150+ termer som stoppar klick från dem som aldrig kommer att boka.','Annonser på upp till två språk, med webbplatslänkar, tillägg och dina bilder.'],
- m='Meta (Facebook och Instagram)',ml=['Målgrupper per land, byggda kring dem som faktiskt bokar.','Upp till 3 annonsvarianter per språk, gjorda av dina egna foton och filmer.','Annonser som leder till WhatsApp eller ett leadformulär, redo för Nora.'],
- ai='Tillval: AI-film, EUR 850. En annonsfilm på 15 till 30 sekunder gjord av dina bilder, en version per språk. För när ditt eget material inte räcker.',
- prh='Fast pris. Ingen månadsavgift.',pri=[('EUR 850','första kanal och marknad'),('EUR 450','varje extra kanal eller marknad')],ex='Google i en marknad EUR 850. Google i två marknader, eller Google och Meta i en marknad, EUR 1 300. Google och Meta i två marknader EUR 2 200.',
- pf='50 % vid start, 50 % efter genomgången efter två veckor. Uppföljning cirka 60 dagar efter lansering som tillval: EUR 450. Ingår: två ändringsrundor och fyra veckors mejlsupport. Ingår inte: annonsbudget och ändringar på din sajt.',
- th='Fyra veckor',tl=[('Vecka 1','Marknadsgenomgång och kontostruktur.'),('Vecka 2','Sökord, annonser och spårning. Kampanjerna går live.'),('Vecka 3–4','Data kommer in. Genomgång och skriftlig sammanfattning.')],
- nh='Fler gäster betyder fler förfrågningar.',np='När annonserna börjar fungera kommer förfrågningarna. Där kommer Nora in: hon svarar varje gäst direkt, på gästens språk, och lämnar över dem som vill boka.',nb='Möt Nora',
- kh='Vilka marknader vill du nå?',kp='Berätta i formuläret. Nora svarar direkt, och Joakim hör av sig.')}
+'sv':dict(title='Annonser: Skyland AI Solutions',desc='Vi sätter upp och sköter dina annonser i Google och Meta. Uppstart från 4 990 kr, drift från 1 990 kr i månaden, ingen bindningstid.',
+ h1='Annonser som ger förfrågningar.',sub='Vi sätter upp och sköter dina annonser i Google och Meta, så att du slipper. Du får kunder, inte ett annonskonto att lära dig.',b1='Se vad det kostar',b2='Boka ett samtal',
+ ph='Du vet att du borde annonsera. Du hinner bara inte.',pl=['Annonskonton är krångliga och tar tid att lära sig.','Fel målgrupp bränner budget utan att ge en enda kund.','Utan uppföljning vet du inte vad som fungerar och vad som bara kostar.'],
+ ih='Vad som ingår',
+ up='Uppstart',upl=['Genomgång av din verksamhet, dina kunder och dina konkurrenter.','Annonskonto och spårning, så att vi ser vilka annonser som ger förfrågningar.','Målgrupper och sökord.','Annonser med text och bild gjorda av ditt eget material.','Lansering och kontroll efter första veckan.'],
+ dr='Löpande drift',drl=['Vi justerar budget, målgrupper och sökord efter vad som fungerar.','Nya annonsvarianter testas varje månad.','En kort rapport första måndagen varje månad.','Annonser som leder till WhatsApp kan kopplas till Nora.'],
+ prh='Fast pris. Ingen bindningstid.',pri=[('Från 4 990 kr','uppstart per kanal, Google eller Meta'),('Från 1 990 kr','i månaden för löpande drift')],
+ pf='Priserna är exklusive moms. Annonsbudgeten betalar du direkt till Google och Meta, och du bestämmer själv hur stor den är.',
+ elh='Experience Launch',elsub='För upplevelseföretag med utländska gäster',elp='En färdig uppstart för dig som säljer upplevelser till gäster i andra länder: marknadsgenomgång per land, annonser på gästernas språk i Google och Meta, en negativlista för resor med 150+ termer och en skriftlig genomgång efter två veckor. Klart på fyra veckor.',
+ elpri='EUR 850 för första kanal och marknad, sedan EUR 450 per extra kanal eller marknad. Tillval: AI-film av dina bilder, EUR 850.',
+ nh='Fler förfrågningar? Låt Nora svara.',np='När annonserna börjar fungera kommer förfrågningarna, ofta på kvällen. Nora svarar varje kund direkt och lämnar över dem som vill boka.',nb='Möt Nora',
+ kh='Vad vill du ha fler av?',kp='Berätta i formuläret. Nora svarar direkt, och Joakim hör av sig.'),
+'en':dict(title='Ads: Skyland AI Solutions',desc='We set up and run your Google and Meta ads. Setup from SEK 4,990, management from SEK 1,990 a month, no lock-in.',
+ h1='Ads that bring inquiries.',sub='We set up and run your Google and Meta ads, so you don’t have to. You get customers, not an ad account to learn.',b1='See pricing',b2='Book a call',
+ ph='You know you should advertise. You just don’t have the time.',pl=['Ad accounts are complicated and take time to learn.','The wrong audience burns budget without bringing a single customer.','Without follow-up you can’t tell what works and what only costs money.'],
+ ih="What's included",
+ up='Setup',upl=['A review of your business, your customers and your competitors.','Ad account and tracking, so we can see which ads bring inquiries.','Audiences and keywords.','Ads with copy and images made from your own material.','Launch and a check after the first week.'],
+ dr='Ongoing management',drl=['We adjust budget, audiences and keywords based on what works.','New ad variants are tested every month.','A short report on the first Monday of every month.','Ads that lead to WhatsApp can be connected to Nora.'],
+ prh='Fixed price. No lock-in.',pri=[('From SEK 4,990','setup per channel, Google or Meta'),('From SEK 1,990','a month for ongoing management')],
+ pf='Prices exclude VAT. You pay the ad budget directly to Google and Meta, and you decide how big it is.',
+ elh='Experience Launch',elsub='For experience companies with guests from abroad',elp='A ready-made setup for businesses selling experiences to guests in other countries: a market review per country, ads in your guests’ languages on Google and Meta, a travel negative list of 150+ terms and a written review after two weeks. Live in four weeks.',
+ elpri='EUR 850 for the first channel and market, then EUR 450 per extra channel or market. Add-on: AI film made from your photos, EUR 850.',
+ nh='More inquiries? Let Nora answer.',np='When the ads start working, inquiries follow, often in the evening. Nora answers every customer instantly and hands over the ones ready to book.',nb='Meet Nora',
+ kh='What do you want more of?',kp='Tell us in the form. Nora replies right away, and Joakim gets in touch.')}
 
 for l,c in X.items():
     s=head(l,'el',c['title'],c['desc'])
     s+=f'''<main>
 <section class="kalk phero"><div class="wrap grid">
-<div class="rv"><h1 style="font-size:clamp(52px,7vw,100px)">Experience Launch</h1><p style="font:400 clamp(24px,2.6vw,34px)/1.15 var(--serif);max-width:24ch">{E(c['h2'])}</p><p class="sub">{E(c['sub'])}</p>
-<div class="btns"><a class="btn solid" href="#ingar">{E(c['b1'])}</a><a class="btn line" href="{CAL}">{E(c['b2'])}</a></div></div>
-<img class="rv" src="/v2/img/prod-el-{l}.webp" alt="{E(ALT[l]['prod-el'])}"></div></section>
-<section class="env"><img src="/v2/img/env-el.webp" alt="" data-speed=".08" loading="lazy"><div class="wrap"><div class="panel rv"><h2 style="font-size:clamp(34px,4.4vw,56px)">{E(c['ph'])}</h2></div></div></section>
-<section class="kalk band"><div class="wrap">{ticks([E(x) for x in c['pl']])}</div></section>
-<section class="titan band" id="ingar"><div class="wrap"><h2 class="rv">{E(c['ih'])}</h2>
-<h3 class="rv" style="margin-top:40px">{E(c['both'])}</h3>{steps(c['bl'])}
-<div class="two" style="margin-top:64px"><div class="rv"><h3>{E(c['g'])}</h3>{ticks([E(x) for x in c['gl']])}</div><div class="rv"><h3>{E(c['m'])}</h3>{ticks([E(x) for x in c['ml']])}</div></div>
-<p class="rv" style="margin-top:48px;font-size:18px">{E(c['ai'])}</p></div></section>
-<section class="kalk band"><div class="wrap"><h2 class="rv">{E(c['prh'])}</h2>
+<div class="rv"><h1 style="font-size:clamp(44px,6.4vw,92px)">{E(c['h1'])}</h1><p class="sub">{E(c['sub'])}</p>
+<div class="btns"><a class="btn solid" href="#pris">{E(c['b1'])}</a><a class="btn line" href="{CAL}">{E(c['b2'])}</a></div></div>
+{gallery(l,'el')}</div></section>
+<section class="kalk band" style="padding-top:0"><div class="wrap two"><h2 class="rv">{E(c['ph'])}</h2><div class="rv">{ticks([E(x) for x in c['pl']])}</div></div></section>
+<section class="titan band"><div class="wrap"><h2 class="rv">{E(c['ih'])}</h2>
+<div class="two" style="margin-top:40px"><div class="rv"><h3>{E(c['up'])}</h3>{ticks([E(x) for x in c['upl']])}</div><div class="rv"><h3>{E(c['dr'])}</h3>{ticks([E(x) for x in c['drl']])}</div></div></div></section>
+<section class="kalk band" id="pris"><div class="wrap"><h2 class="rv">{E(c['prh'])}</h2>
 <div class="price">{''.join(f'<div class="rv"><b>{E(a)}</b>{E(b)}</div>' for a,b in c['pri'])}</div>
-<p class="free rv" style="font-size:18px;font-weight:500">{E(c['ex'])}</p><p class="fine rv">{E(c['pf'])}</p></div></section>
-<section class="betong band"><div class="wrap"><h2 class="rv">{E(c['th'])}</h2>
-<ol class="steps" style="--n:3">{''.join(f'<li class="rv"><b>{E(a)}</b><span>{E(b)}</span></li>' for a,b in c['tl'])}</ol></div></section>
+<p class="fine rv">{E(c['pf'])}</p></div></section>
+<section class="betong band" id="experience-launch"><div class="wrap two"><div class="rv"><span class="pill">{E(c['elsub'])}</span><h2>{E(c['elh'])}</h2><p style="font-size:18px">{E(c['elp'])}</p><p style="font-size:16px;font-weight:600">{E(c['elpri'])}</p></div>
+<img class="rv" src="/v2/img/prod-el-{l}.webp" alt="{E(ALT[l]['prod-el'])}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--stal)"></div></section>
 <section class="kalk band"><div class="wrap two"><h2 class="rv">{E(c['nh'])}</h2><div class="rv"><p style="font-size:19px">{E(c['np'])}</p><a class="btn solid" href="{FILES[l]['nora']}">{E(c['nb'])}</a></div></div></section>
 {contact(l,c['kh'],c['kp'],'el')}
 </main>
@@ -312,7 +317,7 @@ S={
 'sv':dict(title='Tjänster: Skyland AI Solutions',desc='Hemsidor som säljer, annonser i Meta och Google och Skyland-systemet. Fast pris eller abonnemang, priset sätts innan vi börjar.',
  h1='Mer än Nora.',sub='Utöver våra produkter bygger vi det som får kunderna att hitta dig och det som håller ordning på dem när de väl har hört av sig.',
  items=[('Hemsidor som säljer','Snabba, egna sajter med bokning, formulär och SEO, byggda för att ge förfrågningar och inte bara se bra ut. Du äger din domän och ditt innehåll. Från 14 990 kr exklusive moms.',['gkmk.se, ny sajt för Göteborgs Krav Maga Klubb','Flerspråkig bokningssajt för Cold Experience'],None),
-        ('Annonser','Meta och Google, uppsatta och drivna av oss. För upplevelseföretag som säljer utomlands finns Experience Launch till fast pris.',['Annonskampanjer för lokala företag','Experience Launch för utländska marknader'],('el','Läs om Experience Launch')),
+        ('Annonser','Vi sätter upp och sköter dina annonser i Google och Meta. Uppstart från 4 990 kr, drift från 1 990 kr i månaden, ingen bindningstid.',['Kampanjer för lokala företag och butiker','Experience Launch för upplevelseföretag med utländska gäster'],('el','Läs om annonser')),
         ('Skyland-systemet','Kundregister, kundportal och alla kanaler i en inkorg: WhatsApp, mejl, formulär och Messenger. Som tjänst hos oss eller som egen instans.',['Portal där du ser varje kund och konversation','Kopplas till Nora och Hasse'],None),
         ('Annat vi bygger','När behovet inte passar en färdig produkt bygger vi det: AI-telefonist, automatisk uppföljning, reaktivering av gamla kunder och integrationer mellan dina system.',[],None)],
  ph='Vad det kostar',pp='Fast pris per projekt eller ett månadsabonnemang, beroende på vad du behöver. Hemsidor från 14 990 kr exklusive moms. Du får priset innan vi börjar, inga timmar som rullar.',
@@ -320,7 +325,7 @@ S={
 'en':dict(title='Services: Skyland AI Solutions',desc='Websites that sell, Meta and Google ads and the Skyland system. Fixed price or subscription, priced before we start.',
  h1='More than Nora.',sub='Beyond our products we build what helps customers find you, and what keeps them in order once they get in touch.',
  items=[('Websites that sell','Fast, custom sites with booking, forms and SEO, built to bring in inquiries, not just to look good. You own your domain and your content. From SEK 14,990 excluding VAT.',['gkmk.se, a new site for a Krav Maga club in Gothenburg','Multilingual booking site for Cold Experience'],None),
-        ('Ads','Meta and Google, set up and run by us. For experience companies selling abroad there is Experience Launch at a fixed price.',['Ad campaigns for local businesses','Experience Launch for foreign markets'],('el','About Experience Launch')),
+        ('Ads','We set up and run your Google and Meta ads. Setup from SEK 4,990, management from SEK 1,990 a month, no lock-in.',['Campaigns for local businesses and shops','Experience Launch for experience companies with guests from abroad'],('el','About ads')),
         ('The Skyland system','Customer records, a customer portal and every channel in one inbox: WhatsApp, email, forms and Messenger. Hosted by us or as your own instance.',['A portal where you see every customer and conversation','Connects to Nora and Hasse'],None),
         ('Other things we build',"When the need doesn't fit a ready product, we build it: AI receptionist, automated follow-up, reactivating past customers and integrations between your systems.",[],None)],
  ph='What it costs',pp='A fixed price per project or a monthly subscription, depending on what you need. Websites from SEK 14,990 excluding VAT. You get the price before we start, no hours ticking.',

@@ -38,16 +38,37 @@
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }
 
-/* Carousels: buttons, arrow keys and a position counter on the native scroller. */
-document.querySelectorAll('.carousel').forEach(c => {
-  const track = c.querySelector('.car'), slides = [...track.children];
-  const prev = c.querySelector('[data-dir="-1"]'), next = c.querySelector('[data-dir="1"]'), out = c.querySelector('output');
-  const idx = () => Math.round(track.scrollLeft / (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth));
-  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); };
-  const sync = () => { const i = idx(); out.textContent = (i + 1) + ' / ' + slides.length; prev.disabled = i === 0; next.disabled = i === slides.length - 1; };
-  prev.addEventListener('click', () => go(idx() - 1));
-  next.addEventListener('click', () => go(idx() + 1));
+/* Hero galleries: swipe (native scroll-snap), dots, arrow keys, tap to enlarge in a lightbox that also swipes. */
+function wire(track, dots) {
+  const slides = [...track.children];
+  const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const go = (i, smooth) => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' }); };
+  const sync = () => { const i = idx(); dots.forEach((d, n) => n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); };
+  dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
-  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
+  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
   sync();
+  return { go, idx };
+}
+document.querySelectorAll('.gal').forEach(g => {
+  const track = g.querySelector('.car'), dots = [...g.querySelectorAll('.dots button')];
+  const main = wire(track, dots);
+  track.querySelectorAll('.zoom').forEach((z, n) => z.addEventListener('click', () => {
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    const imgs = [...track.querySelectorAll('img')];
+    lb.innerHTML = '<button class="x" type="button" aria-label="' + (document.documentElement.lang === 'sv' ? 'Stäng' : 'Close') + '">×</button><div class="car" tabindex="0"></div><div class="dots"></div>';
+    const lt = lb.querySelector('.car'), ld = lb.querySelector('.dots');
+    imgs.forEach((im, i) => {
+      const f = document.createElement('figure'); const c = im.cloneNode(); c.removeAttribute('loading'); f.appendChild(c); lt.appendChild(f);
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (i + 1) + ' / ' + imgs.length); ld.appendChild(b);
+    });
+    document.body.appendChild(lb); document.body.style.overflow = 'hidden';
+    const box = wire(lt, [...ld.children]); box.go(n, false); lt.focus();
+    const close = () => { main.go(box.idx(), false); lb.remove(); document.body.style.overflow = ''; z.focus(); removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    addEventListener('keydown', esc);
+    lb.querySelector('.x').addEventListener('click', close);
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+  }));
 });

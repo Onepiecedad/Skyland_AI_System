@@ -10,3 +10,14 @@
   to = "https://skylandai.se/:splat"
   status = 301
   force = true
+
+# Experience Launch became a section of the Ads page (Dec 2026). Old links keep working.
+[[redirects]]
+  from = "/experience-launch/*"
+  to = "/annonser/#experience-launch"
+  status = 301
+
+[[redirects]]
+  from = "/en/experience-launch/*"
+  to = "/en/ads/#experience-launch"
+  status = 301
