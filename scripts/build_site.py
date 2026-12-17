@@ -168,7 +168,6 @@ for l,c in H.items():
 <section class="hero">
 <div class="lyr sky" data-speed=".08"><img src="/v2/img/hero-sky.webp" alt="" fetchpriority="high"></div>
 <div class="lyr ridge" data-speed=".16"><img src="/v2/img/hero-ridge.webp" alt=""></div>
-<div class="lyr ledge" data-speed=".02"><img src="/v2/img/hero-ledge.webp" alt=""></div>
 <div class="txt wrap"><h1>{E(c['h1'])}</h1><p class="sub">{E(c['sub'])}</p>
 <div class="btns"><a class="btn solid" href="{FILES[l]['contact']}">{E(c['b1'][0])}</a><a class="btn line" href="{CAL}">{E(c['b2'][0])}</a></div></div>
 </section>
